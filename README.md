@@ -4,7 +4,7 @@ A collection of four browser-based mini-games inspired by the popular Squid Game
 
 ## 🎮 Live Demo
 
-[Play Squid Game](https://YOUR-VERCEL-LINK.vercel.app/)
+[Play Squid Game](https://squid-game-kappa.vercel.app/)
 
 ## ✨ Games Included
 
@@ -73,7 +73,7 @@ Squid-Game/
 
 The project can be deployed using **Vercel**.
 
-[View Live Project](https://YOUR-VERCEL-LINK.vercel.app/)
+[View Live Project](https://squid-game-kappa.vercel.app/)
 
 ---
 
