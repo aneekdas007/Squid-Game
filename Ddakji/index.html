@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link rel="stylesheet" type="text/css" href="style.css">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Ddakji</title>
+</head>
+<body>
+	<div class="heading">DDAKJI</div>
+	<div id="dialogBox" class="dialog-box">
+	    <div class="message" id="dialogMessage">GAME OVER</div>
+	    <button class="btn" id="dialogBtn">REPLAY</button>
+	</div>
+
+	<div id="gameArea" class="gameArea">
+		<div class="timeBox">
+			Time Remaining:
+			<div id="time">
+				<span id="min">1</span> : <span id="sec">00</span>
+			</div>
+			<br>
+			Score : <span id="score">0</span>
+		</div>
+		<div class="card-container" id="blueCard">
+			<div id="dropBlue">
+				<div class="card hidden" id="flipBlue">
+					<div class="card-side card-front">
+						<img src="images/blue1.png" alt="Front Side Image">
+					</div>
+					<div class="card-side card-back">
+						<img src="images/blue2.png" alt="Back Side Image">
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="card-container" id="redCard">
+			<div class="card" id="flipRed">
+				<div class="card-side card-front">
+					<img src="images/red1.png" alt="Front Side Image">
+				</div>
+				<div class="card-side card-back">
+					<img src="images/red2.png" alt="Back Side Image">
+				</div>
+			</div>
+		</div>
+		<div class="right slider invisible" id="rightSlider">
+			<div class="cursor r" id="animR"></div><span>_</span>
+		</div>
+		<div class="bottom slider invisible" id="bottomSlider">
+			<div class="cursor b" id="animB"></div><span>|</span>
+		</div>
+	</div>
+	<button id="start" class="start">START</button>
+	<script type="text/javascript" src="script.js"></script>
+</body>
+</html>

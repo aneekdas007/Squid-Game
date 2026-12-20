@@ -1,0 +1,285 @@
+
+		@import url('https://fonts.cdnfonts.com/css/game-of-squids'); 
+		@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+		/* Global Styling */
+		*{
+			user-select: none;
+		}
+		body {
+			background: radial-gradient(circle, #0f0c29, #302b63, #24243e); /*blue*/
+			background: radial-gradient(circle, #D2B48C, #8B5A2B, #3E2723); /*brown*/
+			box-sizing: border-box;
+			font-family: 'Arial', sans-serif;
+			text-align: center;
+			color: white;
+			margin: 0;
+			padding: 0;
+			overflow: hidden;
+		}
+		:root{
+			--pink: #ed0375;
+		}
+
+		/* Game Container */
+		.game-container {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			height: 100vh;
+		}
+
+		/* Neon Text Effect */
+		h1 {
+			font-family: 'Game of Squids';
+			font-size: 3rem;
+			text-shadow: 0 0 15px var(--pink), 0 0 30px var(--pink), 0 0 45px var(--pink);
+			animation: glowText 1.5s infinite alternate;
+		}
+
+		/* Health Bars */
+		.health-bar-container {
+			display: flex;
+			justify-content: space-between;
+			width: 320px;
+			margin-bottom: 0px;
+			font-family: 'Orbitron';
+		}
+
+		.health-bar {
+			width: 100px;
+			height: 20px;
+			background: linear-gradient(90deg, red, darkred);
+			border-radius: 10px;
+			box-shadow: 0 0 10px red;
+			transition: width 0.3s ease-in-out;
+		}
+
+		/* Bullets Left Display */
+		#bulletsLeft, #roundsleft, #liveRoundsLeft {
+			font-size: 1.2rem;
+			font-weight: bold;
+			color: cyan;
+			text-shadow: 0 0 10px cyan, 0 0 20px cyan;
+		}
+
+		/* Table */
+		.table {
+			width: 420px;
+			height: 220px;
+			background-color: #2a0000;
+			border-radius: 20px;
+			box-shadow: 0 0 30px red;
+			position: relative;
+			padding: 120px 10px;
+		}
+
+		/* Players */
+		.player, .computer {
+			width: 100px;
+			height: 100px;
+			border-radius: 50%;
+			position: absolute;
+		}
+
+		.player {
+			bottom: -50px;
+			left: 50%;
+			transform: translateX(-50%);
+		}
+
+		.computer {
+			top: -50px;
+			left: 50%;
+			transform: translateX(-50%);
+		}
+
+		/* Player & Computer Images */
+		.player img, .computer img {
+			width: 100px;
+			height: 100px;
+			border-radius: 50%;
+			box-shadow: 0 0 15px cyan, 0 0 25px cyan;
+		}
+
+		/* Gun */
+		.gun {
+			width: 90px;
+			height: 45px;
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			transform: translate(-50%, -50%) rotate(0deg);
+			transition: transform 0.5s ease-in-out;
+			filter: drop-shadow(0 0 15px white);
+		}
+
+		/* Bullet Container */
+		.bulletContainer {
+			display: flex;
+			margin-top: 15px;
+			justify-content: center;
+			z-index: 2;
+		}
+		#bulletContainer.p{
+			transform: translateY(650%);
+		}
+		#bulletContainer.c{
+			transform: translateY(250%);
+		}
+
+		/* Bullets */
+		.bullet {
+			width: 15px;
+			height: 30px;
+			background: gold;
+			border-radius: 5px;
+			margin: 5px;
+			box-shadow: 0 0 15px gold, 0 0 30px gold;
+			transition: transform 0.3s ease-in-out;
+		}
+
+		/* Bullet Animations */
+		.fire-live.player-shot {
+			animation: firePlayer 0.5s linear forwards;
+			background: red;
+			box-shadow: 0 0 15px red, 0 0 30px red;
+		}
+
+		.fire-live.computer-shot {
+			animation: fireComputer 0.5s linear forwards;
+			background: red;
+			box-shadow: 0 0 15px red, 0 0 30px red;
+		}
+
+		.fire-blank {
+			animation: shakeFade 0.5s linear forwards;
+			background: gray;
+			box-shadow: 0 0 15px gray, 0 0 30px gray;
+		}
+
+		@keyframes firePlayer {
+			0% { transform: translateY(0); }
+			100% { transform: translateY(150px); opacity: 0; }
+		}
+
+		@keyframes fireComputer {
+			0% { transform: translateY(0); }
+			100% { transform: translateY(-150px); opacity: 0; }
+		}
+
+		@keyframes shakeFade {
+			0%, 100% { transform: translateX(0); opacity: 1; }
+			25% { transform: translateX(-5px); }
+			50% { transform: translateX(5px); }
+			75% { transform: translateX(-3px); }
+			100% { opacity: 0; }
+		}
+
+		/* Buttons */
+		.buttons {
+			margin-top: 70px;
+		}
+
+		button {
+			font-family: 'Game of Squids';
+			padding: 12px 25px;
+			font-size: 18px;
+			margin: 10px;
+			cursor: pointer;
+			background: linear-gradient(90deg, #00ffcc, #0077ff);
+			border: none;
+			color: white;
+			border-radius: 10px;
+			box-shadow: 0 0 10px #00ffcc, 0 0 20px #0077ff;
+			transition: all 0.3s ease-in-out;
+			font-weight: bold;
+		}
+
+		button:hover {
+			background: linear-gradient(90deg, #0077ff, #00ffcc);
+			box-shadow: 0 0 20px #00ffcc, 0 0 40px #0077ff;
+			transform: scale(1.05);
+		}
+		button:active, button:focus{
+			outline: none;
+		}
+
+		/* Glowing Text Animation */
+		@keyframes glowText {
+			0% { text-shadow: 0 0 10px var(--pink), 0 0 20px var(--pink), 0 0 30px var(--pink); }
+			100% { text-shadow: 0 0 20px var(--pink), 0 0 40px var(--pink), 0 0 60px var(--pink); }
+		}
+		.timeBox{
+			font-size: 30px;
+			font-family: 'Orbitron';
+			position: absolute;
+			top: 25%;
+			text-align: center;
+			left: 10%;
+			color: white;
+		}
+		#time{
+			background: linear-gradient(45deg, #ff00ff, #00ffff);
+			margin-top: 15px;
+			width: 100%;
+			height: 60px;
+			text-align: center;
+			line-height: 60px;
+			border-radius: 500px;
+			color: #fff;
+			text-shadow: 0 0 10px #ff00ff;
+			box-shadow: 0 0 15px #0ff;
+			font-family: 'Orbitron';
+			font-size: 30px;
+			font-weight: bold;
+		}
+		/* Game Over / You Won Dialog Box */
+		.dialog-box {
+			z-index: 5;
+			position: fixed;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 400px;
+			padding: 30px;
+			background: rgba(0, 0, 0, 0.8);
+			border: 3px solid #ff00ff;
+			box-shadow: 0 0 20px #ff00ff;
+			text-align: center;
+			color: #fff;
+			font-size: 3rem;
+			font-weight: bold;
+			text-shadow: 0 0 10px #ff00ff;
+			display: none;
+			border-radius: 10px;
+			font-family: 'Game of Squids';
+		}
+
+		.dialog-box.show {
+			display: block;
+		}
+
+		.dialog-box .message {
+			margin-bottom: 20px;
+		}
+
+		.dialog-box .btn {
+			display: inline-block;
+			padding: 10px 20px;
+			font-size: 20px;
+			color: #fff;
+			background: #ff00ff;
+			border: none;
+			cursor: pointer;
+			box-shadow: 0 0 10px #ff00ff;
+			transition: 0.3s;
+			border-radius: 5px;
+			font-family: 'Game of Squids';
+		}
+
+		.dialog-box .btn:hover {
+			background: #00ffff;
+			box-shadow: 0 0 20px #00ffff;
+		}

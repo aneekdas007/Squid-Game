@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Squid Game | Games</title>
+	<style>
+		*{
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: 'Agency FB', sans-serif;
+			user-select: none;
+		}
+		body{
+			min-height: 100vh;
+			background: radial-gradient(circle at top, #29202d, #101014 65%);
+			color: white;
+			padding: 35px 20px;
+		}
+		.mainBox{
+			width: min(1100px, 100%);
+			margin: auto;
+		}
+		.heading{
+			font-size: clamp(48px, 8vw, 85px);
+			font-weight: bold;
+			letter-spacing: 8px;
+			text-align: center;
+			color: #ff3e91;
+			text-shadow: 4px 4px 0 #63204b, 0 0 25px #ff3e91;
+		}
+		.subheading{
+			font-size: 27px;
+			text-align: center;
+			margin: 5px 0 35px;
+			color: #ddd;
+			letter-spacing: 2px;
+		}
+		.symbols{
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			gap: 24px;
+			margin: 0 auto 35px;
+		}
+		.symbol{
+			width: 36px;
+			height: 36px;
+			border: 4px solid #ff3e91;
+		}
+		.circle{ border-radius: 50%; }
+		.triangle{
+			width: 0;
+			height: 0;
+			border-left: 22px solid transparent;
+			border-right: 22px solid transparent;
+			border-bottom: 40px solid #ff3e91;
+		}
+		.cards{
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 22px;
+		}
+		.gameCard{
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			min-height: 205px;
+			padding: 25px;
+			background: linear-gradient(135deg, #29252e, #19171d);
+			border: 2px solid #51404e;
+			border-left: 6px solid #ff3e91;
+			border-radius: 12px;
+			box-shadow: 0 8px 20px #0008;
+			transition: 0.2s ease;
+		}
+		.gameCard:hover{
+			transform: translateY(-5px);
+			border-color: #ff3e91;
+			box-shadow: 0 12px 25px #ff3e912b;
+		}
+		.gameNumber{
+			font-size: 18px;
+			color: #ff79b3;
+			letter-spacing: 3px;
+		}
+		.gameTitle{
+			font-size: 38px;
+			font-weight: bold;
+			margin: 8px 0;
+		}
+		.gameDesc{
+			font-size: 21px;
+			color: #ccc;
+			line-height: 1.25;
+			margin-bottom: 20px;
+		}
+		.playBtn{
+			display: inline-block;
+			width: fit-content;
+			padding: 10px 25px;
+			border-radius: 5px;
+			background: #ff3e91;
+			color: white;
+			font-size: 23px;
+			font-weight: bold;
+			text-decoration: none;
+			letter-spacing: 1px;
+			transition: 0.2s;
+		}
+		.playBtn:hover{
+			background: #ff75b1;
+			box-shadow: 0 0 15px #ff3e91;
+		}
+		.footer{
+			text-align: center;
+			color: #888;
+			font-size: 19px;
+			margin-top: 35px;
+			letter-spacing: 2px;
+		}
+		@media(max-width: 650px){
+			body{ padding: 25px 14px; }
+			.cards{ grid-template-columns: 1fr; }
+			.gameCard{ min-height: 180px; }
+			.heading{ letter-spacing: 4px; }
+			.subheading{ font-size: 23px; }
+		}
+	</style>
+</head>
+<body>
+	<main class="mainBox">
+		<div class="heading">SQUID GAME</div>
+		<div class="subheading">CHOOSE YOUR NEXT GAME</div>
+
+		<div class="symbols">
+			<div class="circle symbol"></div>
+			<div class="triangle"></div>
+			<div class="symbol"></div>
+		</div>
+
+		<div class="cards">
+			<div class="gameCard">
+				<div>
+					<div class="gameNumber">GAME 01</div>
+					<div class="gameTitle">DDAKJI</div>
+					<div class="gameDesc">Flip your opponent's card and try to win before time runs out.</div>
+				</div>
+				<a class="playBtn" href="./Ddakji/index.html">PLAY GAME</a>
+			</div>
+
+			<div class="gameCard">
+				<div>
+					<div class="gameNumber">GAME 02</div>
+					<div class="gameTitle">GLASS BRIDGE</div>
+					<div class="gameDesc">Choose the correct glass tiles and make it safely to the other side.</div>
+				</div>
+				<a class="playBtn" href="./Glass%20Bridge/index.html">PLAY GAME</a>
+			</div>
+
+			<div class="gameCard">
+				<div>
+					<div class="gameNumber">GAME 03</div>
+					<div class="gameTitle">RUSSIAN ROULETTE</div>
+					<div class="gameDesc">A fictional, turn-based luck game against the computer.</div>
+				</div>
+				<a class="playBtn" href="./Russian%20Roulette/index.html">PLAY GAME</a>
+			</div>
+
+			<div class="gameCard">
+				<div>
+					<div class="gameNumber">GAME 04</div>
+					<div class="gameTitle">TUG OF WAR</div>
+					<div class="gameDesc">Test your timing and strength in a tug-of-war challenge.</div>
+				</div>
+				<a class="playBtn" href="./Tug%20of%20War/index.html">PLAY GAME</a>
+			</div>
+		</div>
+
+		<div class="footer">FOUR GAMES. ONE CHANCE.</div>
+	</main>
+
+	<script>
+		var cards = document.querySelectorAll('.gameCard');
+
+		cards.forEach(function(card){
+			card.addEventListener('click',function(e){
+				if (e.target.tagName != 'A') {
+					var link = card.querySelector('.playBtn');
+					window.location.href = link.href;
+				}
+			});
+		});
+	</script>
+</body>
+</html>

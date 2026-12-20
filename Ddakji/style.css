@@ -1,0 +1,285 @@
+@import url('https://fonts.cdnfonts.com/css/game-of-squids'); 
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+*{
+	user-select: none;
+}
+:root{
+	--pink: #ed0375;
+}
+.heading{
+	font-family: 'Game of Squids';
+	font-size: 3rem;
+	letter-spacing: 0.3rem;
+	color: white;
+	text-align: center;
+	text-shadow: 0 0 15px #0ff, 0 0 30px #0ff, 0 0 45px #0ff;
+	animation: glowText 1.5s infinite alternate;
+}
+@keyframes glowText {
+	0% { text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 30px #0ff; }
+	100% { text-shadow: 0 0 20px #0ff, 0 0 40px #0ff, 0 0 60px #0ff; }
+}
+body{
+	background: radial-gradient(circle, #0f0c29, #302b63, #24243e);
+	box-sizing: border-box;
+}
+.card-container {
+	perspective: 1000px; /* Enables 3D effect */
+	display: inline-block;
+	margin-left: 50%;
+	transform: translateX(-50%);
+}
+
+.card {
+	width: 300px;
+	height: 300px;
+	position: relative;
+	transform-style: preserve-3d;
+	transition: transform 0.6s;
+	cursor: pointer;
+	margin-bottom: 100px;
+}
+
+.card.is-flipped {
+	transform: rotateY(180deg);
+}
+
+.card-side {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	backface-visibility: hidden;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border-radius: 30px;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+	overflow: hidden;
+}
+
+.card-side img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.card-front {
+	background-color: lightblue;
+}
+
+.card-back {
+	background-color: #333;
+	transform: rotateY(180deg);
+}
+#blueCard{
+	position: absolute;
+	z-index: 2;
+	transform-origin: center;
+	transform: translateX(-50%) rotate(45deg);
+}
+#gameArea{
+	margin: 20px auto 100px auto;
+}
+.slider{
+	color: #0091ff;
+	border-radius: 5px;
+	border: 2px solid black;
+	background-size: 100% 100%;
+}
+.bottom.slider{
+	position: absolute;
+	width: 300px;
+	height: 40px;
+	background: linear-gradient(
+		to right,
+		#ff0800 0%,
+		#ffef00 calc(var(--b) / 2),
+		#34ff00 var(--b),
+		#34ff00 var(--b),
+		#ffef00 calc(var(--b) + (100% - var(--b)) / 2),
+		#ff0800 100%
+	);
+	left: calc(50% - 150px);
+}
+.right.slider{
+	position: absolute;
+	display: inline-block;
+	width: 40px;
+	height: 300px;
+	background: linear-gradient(
+		to bottom,
+		#ff0800 0%,
+		#ffef00 calc(var(--r) / 2),
+		#34ff00 var(--r),
+		#34ff00 var(--r),
+		#ffef00 calc(var(--r) + (100% - var(--r)) / 2),
+		#ff0800 100%
+	);
+}
+.bottom.slider .cursor{
+	height: 100%;
+	width: 0%;
+	display: inline-block;
+}
+.slideAnim.b{
+	animation: bottomSlider linear infinite .7s;
+}
+@keyframes bottomSlider{
+	0%{
+		width: 0%;
+	}
+	50%{
+		width: 92%;
+	}
+	100%{
+		width: 0%;
+	}
+}
+.right.slider .cursor{
+	height: 0%;
+	width: 100%;
+	display: inline-block;
+}
+.slideAnim.r{
+	animation: rightSlider linear infinite .7s;
+}
+@keyframes rightSlider{
+	0%{
+		height: 0%;
+	}
+	50%{
+		height: 100%;
+	}
+	100%{
+		height: 0%;
+	}
+}
+
+.bottom.slider span{
+	font-weight: bold;
+	font-size: 80px;
+	position: relative;
+	bottom: 75%;
+}
+.right.slider span{
+	font-weight: bold;
+	font-size: 120px;
+	position: relative;
+	bottom: 47%;
+	right: 23%;
+}
+@keyframes dropCard{
+	0%{
+		transform: translateZ(500px);
+	}
+	100%{
+		transform: translateZ(0px);
+	}
+}
+.dropCard{
+	animation: dropCard 0.2s linear forwards;
+}
+.hidden{
+	display: none;
+}
+.invisible{
+	visibility: hidden;
+}
+button.start {
+	font-family: 'Game of Squids';
+	border-radius: 50px;
+	display: block;
+	margin: 20px auto;
+	font-size: 45px;
+	background: linear-gradient(45deg, #ff00ff, #00ffff);
+	font-weight: bold;
+	padding: 10px;
+	width: 30%;
+	cursor: pointer;
+	border: 3px solid #0ff;
+	color: #fff;
+	text-shadow: 0 0 10px #ff00ff;
+	transition: 0.3s;
+	box-shadow: 0 0 15px #0ff;
+	letter-spacing: 0.3rem;
+}
+
+button.start:hover {
+	background: linear-gradient(45deg, #00ffff, #ff00ff);
+	box-shadow: 0 0 30px #ff00ff;
+}
+button:active, button:focus{
+	outline: none;
+}
+.timeBox{
+	font-size: 30px;
+	font-family: 'Orbitron';
+	position: absolute;
+	top: 25%;
+	text-align: center;
+	left: 15%;
+	color: white;
+}
+#time{
+	background: linear-gradient(45deg, #ff00ff, #00ffff);
+	margin-top: 15px;
+	width: 100%;
+	height: 60px;
+	text-align: center;
+	line-height: 60px;
+	border-radius: 500px;
+	color: #fff;
+	text-shadow: 0 0 10px #ff00ff;
+	box-shadow: 0 0 15px #0ff;
+	font-family: 'Orbitron';
+	font-size: 30px;
+	font-weight: bold;
+}
+/* Game Over / You Won Dialog Box */
+.dialog-box {
+	z-index: 5;
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 400px;
+	padding: 30px;
+	background: rgba(0, 0, 0, 0.8);
+	border: 3px solid #ff00ff;
+	box-shadow: 0 0 20px #ff00ff;
+	text-align: center;
+	color: #fff;
+	font-size: 3rem;
+	font-weight: bold;
+	text-shadow: 0 0 10px #ff00ff;
+	display: none;
+	border-radius: 10px;
+	font-family: 'Game of Squids';
+}
+
+.dialog-box.show {
+	display: block;
+}
+
+.dialog-box .message {
+	margin-bottom: 20px;
+}
+
+.dialog-box .btn {
+	display: inline-block;
+	padding: 10px 20px;
+	font-size: 20px;
+	color: #fff;
+	background: #ff00ff;
+	border: none;
+	cursor: pointer;
+	box-shadow: 0 0 10px #ff00ff;
+	transition: 0.3s;
+	border-radius: 5px;
+	font-family: 'Game of Squids';
+}
+
+.dialog-box .btn:hover {
+	background: #00ffff;
+	box-shadow: 0 0 20px #00ffff;
+}
